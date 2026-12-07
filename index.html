@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Stress</title>
+  <!-- Class 2: external stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Scene 1: a dark room. Click the lamp to start. -->
+  <section id="scene1" class="scene show">
+    <h1>Study Stress</h1>
+    <p>It is 11 PM. The assignment is due tomorrow.</p>
+    <div id="lamp" onclick="turnOnLamp()"></div>
+    <p id="lampText" class="hint">Click the lamp.</p>
+    <button id="startBtn" class="next" onclick="showScene(2)">Start studying</button>
+  </section>
+
+  <!-- Scene 2: distractions pop up. Click them away. -->
+  <section id="scene2" class="scene">
+    <h2>Try to focus.</h2>
+    <p class="hint">Click the distractions to close them.</p>
+    <div id="stressBox"><div id="stressBar"></div></div>
+    <p id="stressText" class="hint">Stress: 0</p>
+    <button id="focusBtn" class="next" onclick="showScene(3)">Put the phone away</button>
+  </section>
+
+  <!-- Scene 3: breathe with the circle (canvas) -->
+  <section id="scene3" class="scene">
+    <h2 id="breathText">Breathe in</h2>
+    <canvas id="breathCanvas" width="300" height="300"></canvas>
+    <p class="hint">Follow the circle for a few breaths.</p>
+    <button id="calmBtn" class="next" onclick="showScene(4)">I feel calmer</button>
+  </section>
+
+  <!-- Scene 4: one task at a time -->
+  <section id="scene4" class="scene">
+    <h2>One thing at a time.</h2>
+    <p class="hint">Click each task when it is done.</p>
+    <div id="taskList"></div>
+    <p id="taskText" class="hint">0 of 4 done</p>
+  </section>
+
+  <!-- Scene 5: the end -->
+  <section id="scene5" class="scene">
+    <h2>Done.</h2>
+    <p id="endText"></p>
+    <p>Stress gets quieter when you deal with one thing at a time.</p>
+    <button class="next" onclick="location.reload()">Start again</button>
+  </section>
+
+  <!-- Class 7: audio element. Plays each time a distraction pops up. -->
+  <audio id="ding">
+    <source src="audio/notification.wav" type="audio/wav">
+    Your browser does not support this audio element
+  </audio>
+
+  <!-- Class 3: script tag at the end of the body -->
+  <script src="js/script.js"></script>
+</body>
+</html>
